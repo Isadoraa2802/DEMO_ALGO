@@ -1,0 +1,129 @@
+Algorithme SommeElementsDifferents
+
+Variables
+    ensemble1, ensemble2 : tableaux d'entiers
+    somme : entier
+    trouve : booléen
+    i, j : entier
+
+Début
+
+    ensemble1 ← [3, 1, 7, 9]
+    ensemble2 ← [2, 4, 1, 9, 3]
+
+    somme ← 0
+
+    Pour i ← 0 à longueur(ensemble1) - 1 faire
+
+        trouve ← Faux
+
+        Pour j ← 0 à longueur(ensemble2) - 1 faire
+
+            Si ensemble1[i] = ensemble2[j] Alors
+                trouve ← Vrai
+            FinSi
+
+        FinPour
+
+        Si trouve = Faux Alors
+            somme ← somme + ensemble1[i]
+        FinSi
+
+    FinPour
+
+
+    Pour i ← 0 à longueur(ensemble2) - 1 faire
+
+        trouve ← Faux
+
+        Pour j ← 0 à longueur(ensemble1) - 1 faire
+
+            Si ensemble2[i] = ensemble1[j] Alors
+                trouve ← Vrai
+            FinSi
+
+        FinPour
+
+        Si trouve = Faux Alors
+            somme ← somme + ensemble2[i]
+        FinSi
+
+    FinPour
+
+    Écrire "La somme des éléments différents est : ", somme
+
+Fin
+La somme des éléments différents est : 13
+
+_______________________________________________________________________
+
+Algorithme Orthogonalite
+
+Variables
+    V1, V2 : tableaux de réels
+    n : entier
+    ps : réel
+
+Début
+
+    V1 ← [1, 2]
+    V2 ← [2, -1]
+
+    n ← 2
+
+    Appeler dot_product(V1, V2, n, ps)
+
+    Si ps = 0 Alors
+        Écrire "Les vecteurs sont orthogonaux"
+    Sinon
+        Écrire "Les vecteurs ne sont pas orthogonaux"
+    FinSi
+
+Fin
+
+Les vecteurs sont orthogonaux
+
+_______________________________________________________________
+
+Fonction dot_product(V1, V2, n) : réel
+
+Variables
+    i : entier
+    ps : réel
+
+Début
+
+    ps ← 0
+
+    Pour i ← 0 à n - 1 faire
+        ps ← ps + V1[i] * V2[i]
+    FinPour
+
+    Retourner ps
+
+FinFonction
+____________________________________________________________________
+
+Algorithme TestOrthogonalite
+
+Variables
+    V1, V2 : tableaux de réels
+    n : entier
+    ps : réel
+
+Début
+
+    V1 ← [1, 2]
+    V2 ← [2, -1]
+
+    n ← 2
+
+    ps ← dot_product(V1, V2, n)
+
+    Si ps = 0 Alors
+        Écrire "Les vecteurs sont orthogonaux"
+    Sinon
+        Écrire "Les vecteurs ne sont pas orthogonaux"
+    FinSi
+
+Fin
